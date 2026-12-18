@@ -114,7 +114,7 @@ def set_up(g,only):
         payload={'apiVersion':'networking.k8s.io/v1','kind':kind,'metadata':{'name':name,'namespace':ns},'spec':spec}
         return k('create','-f','-',data=json.dumps(payload))
     def client(name,label):
-        cmd('run',name,'--image=busybox:1.36','--labels=role='+label,'--restart=Never','--','sleep','3600')
+        cmd('run',name,'--image=busybox:1.36','--labels=role='+label,'--restart=Never','--','sleep','10800')
     if g==0:
         cmd('run','cache','--image=nginx:1.27','--labels=role=cache')
         for name in ['index','near','front','batch']:
